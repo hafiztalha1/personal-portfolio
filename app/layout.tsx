@@ -3,6 +3,7 @@ import { Open_Sans, JetBrains_Mono } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { profile } from "@/content/profile"
 import { site } from "@/content/site"
+import { VisitBeacon } from "@/components/visit-beacon"
 import "./globals.css"
 
 const openSans = Open_Sans({ subsets: ["latin"], variable: "--font-open-sans", display: "swap" })
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         {children}
         <Analytics />
+        <VisitBeacon />
       </body>
     </html>
   )
