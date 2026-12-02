@@ -4,7 +4,7 @@ import { useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Eye, EyeOff, LogIn } from "lucide-react"
 
-const field = "mt-1.5 h-11 w-full border border-hair-strong bg-card px-3 text-[15px] text-ink outline-none focus:border-blue"
+const field = "mt-1.5 h-11 w-full border border-hair-strong bg-card px-3 text-[16px] text-ink outline-none focus:border-blue sm:text-[15px]"
 
 export function LoginForm() {
   const router = useRouter()

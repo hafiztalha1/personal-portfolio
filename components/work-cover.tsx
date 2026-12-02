@@ -18,12 +18,12 @@ export function WorkCover({ study, priority = false }: { study: CaseStudy; prior
   }
 
   return (
-    <div className="flex aspect-[16/10] flex-col items-center justify-center gap-5 border-b border-hair bg-sub p-5">
+    <div className="flex aspect-[16/10] flex-col items-center justify-center gap-4 border-b border-hair bg-sub p-4 sm:gap-5 sm:p-5">
       {study.logo && <WorkLogo study={study} className="h-10" />}
       <div className="grid w-full gap-2" style={{ gridTemplateColumns: `repeat(${Math.min(3, study.figures.length)}, minmax(0, 1fr))` }}>
         {study.figures.slice(0, 3).map((figure) => (
-          <div key={figure.label} className="border border-hair bg-card px-3 py-2.5">
-            <p className="num text-[17px] font-bold leading-tight text-ink">{figure.value}</p>
+          <div key={figure.label} className="border border-hair bg-card px-2.5 py-2 sm:px-3 sm:py-2.5">
+            <p className="num text-[15px] sm:text-[17px] font-bold leading-tight text-ink">{figure.value}</p>
             <p className="text-[11px] leading-snug text-ink-500">{figure.label}</p>
           </div>
         ))}

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 
 type State = { status: "idle" | "sending" | "sent" | "error"; message?: string }
 
-const field = "w-full border border-hair-strong bg-card px-3.5 py-2.5 text-[15px] text-ink outline-none transition-colors placeholder:text-ink-400 focus:border-blue"
+const field = "w-full border border-hair-strong bg-card px-3.5 py-2.5 text-[16px] text-ink outline-none sm:text-[15px] transition-colors placeholder:text-ink-400 focus:border-blue"
 
 export function ContactForm() {
   const [state, setState] = useState<State>({ status: "idle" })
@@ -81,7 +81,7 @@ export function ContactForm() {
           {state.message} {state.message?.includes("email me") && <a href={`mailto:${profile.email}`} className="font-semibold underline">{profile.email}</a>}
         </p>
       )}
-      <button type="submit" disabled={state.status === "sending"} className="inline-flex h-11 items-center gap-2 border border-blue bg-blue px-5 text-[14px] font-semibold text-white hover:bg-blue-700 disabled:opacity-70">
+      <button type="submit" disabled={state.status === "sending"} className="inline-flex h-11 w-full items-center justify-center sm:w-auto gap-2 border border-blue bg-blue px-5 text-[14px] font-semibold text-white hover:bg-blue-700 disabled:opacity-70">
         {state.status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
         {state.status === "sending" ? "Sending…" : "Send message"}
       </button>

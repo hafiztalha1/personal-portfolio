@@ -35,7 +35,7 @@ function Block({ title, children }: { title: string; children: React.ReactNode }
         <div className="panel-head">
           <h2 className="text-[16px] font-bold text-ink">{title}</h2>
         </div>
-        <div className="p-5">{children}</div>
+        <div className="p-4 sm:p-5">{children}</div>
       </section>
     </Reveal>
   )
@@ -67,17 +67,17 @@ export default async function CaseStudyPage({ params }: Props) {
       <SiteHeader />
       <main className="pb-20">
         <div className="border-b border-hair bg-card">
-          <div className="mx-auto max-w-[1160px] px-5 pt-8 md:px-8">
+          <div className="mx-auto max-w-[1160px] px-5 pt-6 sm:pt-8 md:px-8">
             <Link href="/#work" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-blue-700 hover:underline">
               <ArrowLeft className="h-4 w-4" aria-hidden />
               All case studies
             </Link>
-            <div className="mt-5 pb-10">
+            <div className="mt-5 pb-8 sm:pb-10">
               <Reveal>
                 {study.logo && <div className="mb-4"><WorkLogo study={study} className="h-9" /></div>}
                 <p className="eyebrow">{study.context}</p>
-                <h1 className="mt-2 text-[34px] font-bold leading-tight tracking-[-0.02em] text-ink md:text-[44px]">{study.title}</h1>
-                <p className="mt-4 max-w-[640px] text-[17px] leading-relaxed text-ink-700">{study.summary}</p>
+                <h1 className="mt-2 text-[30px] font-bold leading-tight tracking-[-0.02em] text-ink sm:text-[36px] md:text-[44px]">{study.title}</h1>
+                <p className="mt-4 max-w-[640px] text-[16px] leading-relaxed text-ink-700 sm:text-[17px]">{study.summary}</p>
                 <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[14px]">
                   <div><dt className="text-ink-500">Role</dt><dd className="font-semibold text-ink">{study.role}</dd></div>
                   <div><dt className="text-ink-500">When</dt><dd className="font-semibold text-ink">{study.period}</dd></div>
@@ -88,17 +88,17 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
         </div>
 
-        <div className="mx-auto mt-10 max-w-[1160px] space-y-6 px-5 md:px-8">
+        <div className="mx-auto mt-6 max-w-[1160px] space-y-5 px-5 sm:mt-10 sm:space-y-6 md:px-8">
           {study.image && (
             <Reveal className="border border-hair">
               <WorkCover study={study} priority />
             </Reveal>
           )}
 
-          <div className="grid gap-px border border-hair bg-hair sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-px border border-hair bg-hair min-[420px]:grid-cols-3">
             {study.figures.map((figure) => (
-              <div key={figure.label} className="bg-card px-5 py-4">
-                <p className="num text-[26px] font-bold text-ink">{figure.value}</p>
+              <div key={figure.label} className="bg-card px-4 py-3 sm:px-5 sm:py-4">
+                <p className="num text-[22px] font-bold text-ink sm:text-[26px]">{figure.value}</p>
                 <p className="text-[13px] text-ink-500">{figure.label}</p>
               </div>
             ))}
@@ -113,7 +113,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </Block>
 
           <Block title="How it fits together">
-            <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(${study.architecture.length}, minmax(0, 1fr))` }}>
+            <div className="grid gap-5 md:gap-3 md:[grid-template-columns:var(--columns)]" style={{ "--columns": `repeat(${study.architecture.length}, minmax(0, 1fr))` } as React.CSSProperties}>
               {study.architecture.map((column, i) => (
                 <div key={column.title} className="relative">
                   <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.1em] text-ink-500">{column.title}</p>
@@ -160,7 +160,7 @@ export default async function CaseStudyPage({ params }: Props) {
             )}
           </nav>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border border-hair bg-card p-5">
+          <div className="flex flex-col items-start justify-between gap-4 border border-hair bg-card p-5 sm:flex-row sm:items-center">
             <p className="text-[16px] font-semibold text-ink">Want something like this built?</p>
             <ButtonLink href="/#contact">Get in touch<ArrowRight className="h-4 w-4" aria-hidden /></ButtonLink>
           </div>

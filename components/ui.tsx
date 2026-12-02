@@ -12,12 +12,12 @@ export function Section({ id, eyebrow, title, intro, children, className }: {
   className?: string
 }) {
   return (
-    <section id={id} className={cn("border-t border-hair py-20 md:py-24", className)}>
+    <section id={id} className={cn("border-t border-hair py-14 sm:py-16 md:py-20 lg:py-24", className)}>
       <div className="mx-auto max-w-[1160px] px-5 md:px-8">
-        <Reveal className="mb-10 max-w-[720px]">
+        <Reveal className="mb-8 max-w-[720px] md:mb-10">
           <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-2 text-[28px] font-bold leading-tight tracking-[-0.01em] text-ink md:text-[34px]">{title}</h2>
-          {intro && <p className="mt-3 text-[16px] leading-relaxed text-ink-700">{intro}</p>}
+          <h2 className="mt-2 text-[26px] font-bold leading-tight tracking-[-0.01em] text-ink sm:text-[30px] md:text-[34px]">{title}</h2>
+          {intro && <p className="mt-3 text-[15.5px] leading-relaxed text-ink-700 md:text-[16px]">{intro}</p>}
         </Reveal>
         {children}
       </div>

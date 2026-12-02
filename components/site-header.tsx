@@ -27,12 +27,12 @@ export function SiteHeader() {
 
   return (
     <header className={cn("sticky top-0 z-40 border-b bg-card/95 backdrop-blur-sm transition-colors", scrolled ? "border-hair" : "border-transparent")}>
-      <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between px-5 md:px-8">
+      <div className="mx-auto flex h-14 max-w-[1160px] sm:h-16 items-center justify-between px-5 md:px-8">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)} aria-label={`${profile.name}, home`}>
-          <Signature className="h-[54px] w-auto" />
+          <Signature className="h-[46px] w-auto sm:h-[54px]" />
           <span className="hidden border-l border-hair pl-3 text-[12.5px] text-ink-500 sm:inline">{profile.titles[0]}</span>
         </Link>
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Main">
           {NAV.map((item) => (
             <Link key={item.href} href={item.href} className="text-[14px] font-medium text-ink-700 hover:text-blue-700">
               {item.label}
@@ -46,7 +46,7 @@ export function SiteHeader() {
       {open && (
         <nav className="border-t border-hair bg-card px-5 pb-5 pt-2 md:hidden" aria-label="Main">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="block border-b border-hair py-3 text-[15px] font-medium text-ink">
+            <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className="block border-b border-hair py-3.5 text-[16px] font-medium text-ink last:border-b-0">
               {item.label}
             </Link>
           ))}

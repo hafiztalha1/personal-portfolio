@@ -27,7 +27,7 @@ export function VisionTabs() {
               aria-selected={selected}
               onClick={() => setActive(item.key)}
               className={cn(
-                "flex items-center justify-center gap-2.5 px-4 py-4 text-[15px] font-semibold transition",
+                "flex items-center justify-center gap-2 px-3 py-3.5 text-[14px] font-semibold transition sm:gap-2.5 sm:px-4 sm:py-4 sm:text-[15px]",
                 selected && item.key === "tech" && "bg-blue text-white",
                 selected && item.key === "leadership" && "bg-lime-400 text-ink",
                 !selected && "bg-card text-ink-700 hover:bg-page",
@@ -39,15 +39,15 @@ export function VisionTabs() {
           )
         })}
       </div>
-      <div role="tabpanel" className="panel mt-6 px-6 py-8 md:px-10 md:py-10">
+      <div role="tabpanel" className="panel mt-5 px-5 py-7 sm:px-6 sm:py-8 md:mt-6 md:px-10 md:py-10">
         {current.logo && (
           <div className="mb-5 flex items-center justify-center gap-3">
-            <Image src={current.logo} alt="" width={44} height={44} unoptimized className="h-11 w-11" />
-            <span className="text-[22px] font-extrabold tracking-[0.06em] text-ink">AUTONOMIA</span>
+            <Image src={current.logo} alt="" width={44} height={44} unoptimized className="h-9 w-9 sm:h-11 sm:w-11" />
+            <span className="text-[19px] sm:text-[22px] font-extrabold tracking-[0.06em] text-ink">AUTONOMIA</span>
           </div>
         )}
-        <h3 className="text-center text-[24px] font-bold leading-tight text-ink md:text-[30px]">{current.title}</h3>
-        <div className="mx-auto mt-6 max-w-[860px] space-y-4 text-[16.5px] leading-relaxed text-ink-700">
+        <h3 className="text-center text-[22px] font-bold leading-tight text-ink sm:text-[26px] md:text-[30px]">{current.title}</h3>
+        <div className="mx-auto mt-5 max-w-[860px] space-y-4 text-[16px] md:mt-6 md:text-[16.5px] leading-relaxed text-ink-700">
           {current.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </div>
