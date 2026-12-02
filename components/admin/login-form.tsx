@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { LogIn } from "lucide-react"
+import { Eye, EyeOff, LogIn } from "lucide-react"
 
 const field = "mt-1.5 h-11 w-full border border-hair-strong bg-card px-3 text-[15px] text-ink outline-none focus:border-blue"
 
@@ -11,6 +11,7 @@ export function LoginForm() {
   const params = useSearchParams()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
+  const [showPassword, setShowPassword] = useState(false)
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -41,7 +42,18 @@ export function LoginForm() {
       </label>
       <label className="block text-[13px] font-semibold text-ink-700">
         Password
-        <input name="password" type="password" autoComplete="current-password" required className={field} />
+        <span className="relative block">
+          <input name="password" type={showPassword ? "text" : "password"} autoComplete="current-password" required className={`${field} pr-11`} />
+          <button
+            type="button"
+            onClick={() => setShowPassword((shown) => !shown)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            aria-pressed={showPassword}
+            className="absolute bottom-0 right-0 flex h-11 w-11 items-center justify-center text-ink-500 hover:text-ink"
+          >
+            {showPassword ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
+          </button>
+        </span>
       </label>
       {error && <p className="border border-red-200 bg-red-50 px-3 py-2 text-[13.5px] text-red-700">{error}</p>}
       <button type="submit" disabled={busy} className="inline-flex h-11 w-full items-center justify-center gap-2 border border-blue bg-blue text-[14.5px] font-semibold text-white hover:bg-blue-700 disabled:opacity-60">
