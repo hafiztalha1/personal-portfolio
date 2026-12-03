@@ -51,7 +51,7 @@ export const SECTIONS: Section[] = [
         { kind: "list", key: "roles", label: "Name card roles", titleKey: "label", fields: [text("label", "Role")] },
         text("location", "Location"),
         text("email", "Email"),
-        text("siteUrl", "Site address", { help: "The full public address, like https://hafiz-talha.vercel.app" }),
+        text("siteUrl", "Site address", { help: "The full public address, like https://www.hafiztalha.net. Search engines treat this address as the real one." }),
         {
           kind: "group", key: "links", label: "Profile links", fields: [
             { kind: "group", key: "linkedin", label: "LinkedIn", fields: [text("label", "Shown as"), text("href", "Link")] },
@@ -113,6 +113,7 @@ export const SECTIONS: Section[] = [
         { kind: "list", key: "architecture", label: "Architecture columns", titleKey: "title", fields: [text("title", "Column"), strings("items", "Items")] },
         strings("reliability", "Reliability", undefined, true),
         strings("owned", "What you owned"),
+        { kind: "group", key: "cta", label: "Invitation at the end", optional: true, fields: [text("title", "Question", { help: "Written for someone with this kind of problem." }), text("text", "Line under it")] },
         { kind: "group", key: "link", label: "Live link", optional: true, fields: [text("label", "Shown as"), text("href", "Link")] },
       ],
     },
@@ -195,7 +196,7 @@ export const SECTIONS: Section[] = [
     root: {
       kind: "group", key: "", label: "Site text", fields: [
         { kind: "group", key: "seo", label: "Search engines", fields: [text("title", "Page title"), long("description", "Description"), strings("keywords", "Keywords")] },
-        { kind: "group", key: "hero", label: "Hero", fields: [text("workButton", "Work button"), text("builtForLabel", "Logo strip label")] },
+        { kind: "group", key: "hero", label: "Hero", fields: [text("contactButton", "Contact button"), text("workButton", "Work button"), text("builtForLabel", "Logo strip label")] },
         heading("about", "About", [["eyebrow", "Eyebrow"]]),
         heading("vision", "Vision", [["eyebrow", "Eyebrow"], ["title", "Title"]]),
         {
@@ -210,10 +211,18 @@ export const SECTIONS: Section[] = [
         {
           kind: "group", key: "contact", label: "Contact", fields: [
             text("eyebrow", "Eyebrow"), text("title", "Title"), long("intro", "Intro"),
+            text("availability", "Availability", { help: "Shown with a lime dot. Only promise what you can keep." }),
             text("messageTitle", "Message box title"), long("messageIntro", "Message box intro"),
+            strings("reassurance", "Reassurance lines", "Shown above the form, to take away hesitation."),
+            text("privacyNote", "Note under the send button"),
             text("helpTitle", "Help list title"), strings("helpWith", "Help list"),
             text("touchTitle", "Get in touch title"),
             text("opportunitiesTitle", "Opportunities title"), strings("opportunities", "Opportunities"),
+          ],
+        },
+        {
+          kind: "group", key: "caseStudy", label: "End of a case study", fields: [
+            text("ctaTitle", "Default invitation", { help: "Used when a case study has no invitation of its own." }), text("ctaText", "Default line"), text("ctaButton", "Button"),
           ],
         },
       ],

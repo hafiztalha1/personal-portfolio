@@ -1,21 +1,22 @@
 {
   "seo": {
-    "title": "Hafiz Talha | Lead Software Engineer",
-    "description": "Lead Software Engineer. 7 years designing, building and running production software: SaaS platforms, web apps, APIs, AI features and integrations, end to end.",
+    "title": "Hafiz Talha | Founder of Autonomia",
+    "description": "Hafiz Talha is the founder of Autonomia, an AI agent agency, and a lead software engineer with 7 years building SaaS platforms, APIs and agentic AI software that runs in production.",
     "keywords": [
+      "Hafiz Talha",
+      "Autonomia",
+      "Founder of Autonomia",
+      "Agentic AI",
+      "AI agents",
       "Lead Software Engineer",
-      "Full-stack developer",
       "Laravel",
       "PHP",
-      "React",
-      "Node.js",
-      "Python",
       "SaaS development",
-      "AI agents",
       "API integrations"
     ]
   },
   "hero": {
+    "contactButton": "Discuss your project",
     "workButton": "See my work",
     "builtForLabel": "Built for"
   },
@@ -51,10 +52,16 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Contact & collaborations",
-    "intro": "Let's connect and explore how we can work together.",
-    "messageTitle": "Send a quick message",
-    "messageIntro": "Share your project, role or question and get a personal reply within a day.",
+    "title": "Have a system you need built or led?",
+    "intro": "Whether it's an AI agent inside your own systems, a SaaS platform that needs to scale, or a team that needs a technical lead, tell me what you're working on and we'll see if it's a fit.",
+    "availability": "Open to lead roles and selected agentic software projects",
+    "messageTitle": "Tell me what you're working on",
+    "messageIntro": "I read every message myself and reply within a day.",
+    "reassurance": [
+      "You don't need a full brief. A few lines about the problem is enough.",
+      "No commitment. The first conversation is about understanding the problem and seeing if we're a good fit."
+    ],
+    "privacyNote": "Your details are only used to reply to you.",
     "helpTitle": "What can I help you with?",
     "helpWith": [
       "Agentic software and AI agents",
@@ -72,5 +79,10 @@
       "Speaking, podcasts and interviews",
       "Mentoring engineers"
     ]
+  },
+  "caseStudy": {
+    "ctaTitle": "Want something like this built?",
+    "ctaText": "Tell me what you're working on and we'll see if it's a fit.",
+    "ctaButton": "Discuss a similar project"
   }
 }

@@ -1,9 +1,10 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { CheckCircle2, Loader2, Send } from "lucide-react"
 import { contactSchema, TOPICS } from "@/lib/contact"
 import { profile } from "@/content/profile"
+import { site } from "@/content/site"
 import { cn } from "@/lib/utils"
 import { trackVisitEvent } from "@/components/visit-beacon"
 
@@ -13,6 +14,7 @@ const field = "w-full border border-hair-strong bg-card px-3.5 py-2.5 text-[16px
 
 export function ContactForm() {
   const [state, setState] = useState<State>({ status: "idle" })
+  const started = useRef(false)
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -55,26 +57,35 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-4">
+    <form
+      onSubmit={submit}
+      onFocus={() => {
+        if (started.current) return
+        started.current = true
+        trackVisitEvent("form")
+      }}
+      noValidate
+      className="space-y-4"
+    >
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1.5 block text-[13px] font-semibold text-ink">Name</span>
-          <input name="name" required autoComplete="name" className={field} />
+          <input name="name" required autoComplete="name" placeholder="Your name" className={field} />
         </label>
         <label className="block">
           <span className="mb-1.5 block text-[13px] font-semibold text-ink">Email</span>
-          <input name="email" type="email" required autoComplete="email" className={field} />
+          <input name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={field} />
         </label>
       </div>
       <label className="block">
-        <span className="mb-1.5 block text-[13px] font-semibold text-ink">Topic</span>
+        <span className="mb-1.5 block text-[13px] font-semibold text-ink">What is it about?</span>
         <select name="topic" defaultValue={TOPICS[0]} className={field}>
           {TOPICS.map((topic) => <option key={topic}>{topic}</option>)}
         </select>
       </label>
       <label className="block">
-        <span className="mb-1.5 block text-[13px] font-semibold text-ink">Message</span>
-        <textarea name="message" required rows={6} className={cn(field, "resize-y")} />
+        <span className="mb-1.5 block text-[13px] font-semibold text-ink">What are you working on?</span>
+        <textarea name="message" required rows={5} placeholder="A few lines about the problem, the role or your question." className={cn(field, "resize-y")} />
       </label>
       {/* Hidden from people: a bot that fills it in is ignored. */}
       <input name="company" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
@@ -87,6 +98,7 @@ export function ContactForm() {
         {state.status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
         {state.status === "sending" ? "Sending…" : "Send message"}
       </button>
+      <p className="text-[13px] text-ink-500">{site.contact.privacyNote}</p>
     </form>
   )
 }

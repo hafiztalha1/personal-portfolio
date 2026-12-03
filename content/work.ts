@@ -37,6 +37,8 @@ export interface CaseStudy {
   architecture: { title: string; items: string[] }[]
   reliability: string[]
   owned: string[]
+  /** The invitation at the end of the page, written for this kind of problem. */
+  cta?: { title: string; text: string }
   link?: { label: string; href: string }
 }
 

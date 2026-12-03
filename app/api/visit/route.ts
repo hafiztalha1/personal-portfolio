@@ -44,7 +44,7 @@ const visitSchema = z.discriminatedUnion("type", [
     webdriver: z.boolean().optional().default(false),
   }),
   z.object({ type: z.literal("page"), path, seconds: z.number().min(0).max(1800), scroll: z.number().min(0).max(100) }),
-  z.object({ type: z.literal("event"), name: z.enum(["contact", "message", "cv", "email", "profile"]), detail: z.string().max(40).optional() }),
+  z.object({ type: z.literal("event"), name: z.enum(["contact", "form", "message", "cv", "email", "profile"]), detail: z.string().max(40).optional() }),
 ])
 
 const today = () => new Date().toISOString().slice(0, 10)

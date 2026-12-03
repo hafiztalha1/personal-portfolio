@@ -101,7 +101,11 @@
       "Integrations",
       "React frontend",
       "Releases and production support"
-    ]
+    ],
+    "cta": {
+      "title": "Running a process that takes many steps across several tools?",
+      "text": "I build systems that run every step in one place and show what happened at each one."
+    }
   },
   {
     "slug": "bernard",
@@ -197,7 +201,11 @@
       "Prompts and structured outputs",
       "Approval workflow",
       "Live verification"
-    ]
+    ],
+    "cta": {
+      "title": "Want AI to fix things in your live systems, safely?",
+      "text": "I build agents that propose changes and wait for a person to approve them."
+    }
   },
   {
     "slug": "rozee",
@@ -295,7 +303,11 @@
       "Search performance",
       "Messaging and attribution integrations",
       "Code reviews and mentoring"
-    ]
+    ],
+    "cta": {
+      "title": "Is your platform slowing down as it grows?",
+      "text": "I can find where search, screening or messaging is holding you back and plan the fix."
+    }
   },
   {
     "slug": "rozeena",
@@ -367,6 +379,10 @@
       "WhatsApp integration",
       "Handoff flow"
     ],
+    "cta": {
+      "title": "Answering the same questions all day on WhatsApp?",
+      "text": "I build AI assistants that split the work across agents and hand over to people when needed."
+    },
     "link": {
       "label": "recruit-ai.co",
       "href": "https://recruit-ai.co"
@@ -453,6 +469,10 @@
       "Retrieval and ranking",
       "Prompt pipeline"
     ],
+    "cta": {
+      "title": "Spending hours shortlisting candidates?",
+      "text": "I build AI screening that ranks CVs against a job and shows the reasons."
+    },
     "link": {
       "label": "rozeegpt.ai",
       "href": "https://rozeegpt.ai"
@@ -530,7 +550,11 @@
       "Search architecture",
       "Embedding pipeline",
       "Ranking"
-    ]
+    ],
+    "cta": {
+      "title": "Is keyword search missing the right results?",
+      "text": "I build search that understands what people mean, even when the words differ."
+    }
   },
   {
     "slug": "mylo",
@@ -604,6 +628,10 @@
       "Backend",
       "Payments integration"
     ],
+    "cta": {
+      "title": "Building a marketplace or a local directory?",
+      "text": "I can design and build the listings, reviews and payments side."
+    },
     "link": {
       "label": "visitmylo.com",
       "href": "https://visitmylo.com"
@@ -685,7 +713,11 @@
       "Import engine",
       "Recovery logic",
       "Run tracking"
-    ]
+    ],
+    "cta": {
+      "title": "Do large imports fail half way or create duplicates?",
+      "text": "I build imports that can stop and resume safely, with no lost or doubled records."
+    }
   },
   {
     "slug": "questflow",
@@ -757,7 +789,11 @@
       "Backend",
       "Data model",
       "Reporting"
-    ]
+    ],
+    "cta": {
+      "title": "Need a SaaS product built from the idea up?",
+      "text": "I can own the backend, the data model and the releases."
+    }
   },
   {
     "slug": "smart-work-force",
@@ -830,6 +866,10 @@
       "State management",
       "API integration"
     ],
+    "cta": {
+      "title": "Need real-time visibility over a team spread across sites?",
+      "text": "I build scheduling and tracking systems for people working in the field."
+    },
     "link": {
       "label": "smartworkforce.co.uk",
       "href": "https://smartworkforce.co.uk"
@@ -892,6 +932,10 @@
       "Payment integration",
       "Backend fixes and features"
     ],
+    "cta": {
+      "title": "Stuck on a payment gateway integration?",
+      "text": "I've worked through the NMI gateway in Laravel and can help untangle yours."
+    },
     "link": {
       "label": "visitmylo.com",
       "href": "https://visitmylo.com"

@@ -67,7 +67,7 @@ Without a key the form says it is not connected and shows the email address.
   The server also drops known bot user-agents, automated browsers (`navigator.webdriver`), a UTC time zone (cloud servers)
   a phone with a desktop-size screen and, with `IPAPI_KEY`, a data-center network. Dropped bots are only counted.
 - **Each visitor gets a score** (`lib/visits/visitors.ts`, `scoreVisitor`): case studies read, time spent, scrolling the home page,
-  reaching the contact section, opening the CV, clicking the email address or a profile, sending a message, coming back on
+  reaching the contact section, starting the contact form, opening the CV, clicking the email address or a profile, sending a message, coming back on
   another day, and where they came from. At 40 points you get one "Strong visitor" email.
 - **Tracked links.** Create one per application or proposal on the Visitors page (`/?ref=acme-sarah`). Opening it emails you
   with that name, at most once per 12 hours per visitor.

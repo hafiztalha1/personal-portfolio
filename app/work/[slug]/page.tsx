@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, Check } from "lucide-react"
 import { work } from "@/content/work"
 import { profile } from "@/content/profile"
+import { site } from "@/content/site"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/sections"
 import { ButtonLink, ExternalLink, Tag } from "@/components/ui"
@@ -145,6 +146,14 @@ export default async function CaseStudyPage({ params }: Props) {
             <div className="flex flex-wrap gap-1.5">{study.stack.map((item) => <Tag key={item}>{item}</Tag>)}</div>
           </Block>
 
+          <div className="flex flex-col items-start justify-between gap-4 border border-hair border-l-[3px] border-l-blue bg-card p-5 sm:flex-row sm:items-center md:p-6">
+            <div>
+              <p className="text-[17px] font-bold text-ink">{study.cta?.title ?? site.caseStudy.ctaTitle}</p>
+              <p className="mt-1 text-[14.5px] leading-relaxed text-ink-700">{study.cta?.text ?? site.caseStudy.ctaText}</p>
+            </div>
+            <ButtonLink href="/#contact" className="flex-none">{site.caseStudy.ctaButton}<ArrowRight className="h-4 w-4" aria-hidden /></ButtonLink>
+          </div>
+
           <nav className="grid gap-4 pt-4 sm:grid-cols-2" aria-label="More case studies">
             {previous ? (
               <Link href={`/work/${previous.slug}`} className="panel p-4 hover:border-hair-strong">
@@ -160,10 +169,6 @@ export default async function CaseStudyPage({ params }: Props) {
             )}
           </nav>
 
-          <div className="flex flex-col items-start justify-between gap-4 border border-hair bg-card p-5 sm:flex-row sm:items-center">
-            <p className="text-[16px] font-semibold text-ink">Want something like this built?</p>
-            <ButtonLink href="/#contact">Get in touch<ArrowRight className="h-4 w-4" aria-hidden /></ButtonLink>
-          </div>
         </div>
       </main>
       <SiteFooter />

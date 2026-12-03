@@ -27,6 +27,7 @@ export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${profile.siteUrl}/#person`,
   name: profile.fullName,
   alternateName: profile.name,
   jobTitle: profile.titles[0],
@@ -34,7 +35,19 @@ const personJsonLd = {
   url: profile.siteUrl,
   image: `${profile.siteUrl}${profile.photo}`,
   sameAs: [profile.links.linkedin.href, profile.links.github.href, profile.links.upwork].filter(Boolean),
+  worksFor: { "@type": "Organization", name: "Autonomia" },
   knowsAbout: ["Laravel", "PHP", "Node.js", "Python", "AI agents", "RAG", "CRM integrations", "WhatsApp Business API"],
+}
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${profile.siteUrl}/#website`,
+  name: profile.name,
+  alternateName: `${profile.name} Portfolio`,
+  url: profile.siteUrl,
+  about: { "@id": `${profile.siteUrl}/#person` },
+  publisher: { "@id": `${profile.siteUrl}/#person` },
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -45,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className="font-sans">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
         {children}
         <Analytics />
         <VisitBeacon />

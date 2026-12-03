@@ -16,7 +16,7 @@ const VISITOR_DAYS = 180
 const VISITORS_INDEX = "visitors"
 const LINKS_INDEX = "links"
 
-export type VisitorEvent = "contact" | "message" | "cv" | "email" | "profile"
+export type VisitorEvent = "contact" | "form" | "message" | "cv" | "email" | "profile"
 
 export type Visitor = {
   id: string
@@ -89,6 +89,7 @@ export function scoreVisitor(visitor: Visitor, linkLabel: string | null) {
   const caseStudies = Object.keys(visitor.pages).filter((path) => path.startsWith("/work/")).length
   if (caseStudies > 0) add(Math.min(caseStudies, 3) * 15, `Read ${caseStudies} case ${caseStudies === 1 ? "study" : "studies"}`)
   if (visitor.events.includes("message")) add(30, "Sent a message")
+  else if (visitor.events.includes("form")) add(15, "Started the contact form")
   if (visitor.events.includes("cv")) add(20, "Opened the CV")
   if (visitor.events.includes("email")) add(20, "Clicked the email address")
   if (visitor.events.includes("contact")) add(10, "Reached the contact section")

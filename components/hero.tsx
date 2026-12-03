@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, MessageSquare } from "lucide-react"
 import { profile } from "@/content/profile"
 import { site } from "@/content/site"
 import { ButtonLink } from "@/components/ui"
@@ -14,11 +14,15 @@ export function Hero() {
     <section className="bg-card">
       <div className="mx-auto grid max-w-[1160px] items-center gap-8 px-5 py-10 sm:py-14 md:grid-cols-[minmax(0,1fr)_280px] md:gap-10 md:px-8 md:py-20 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
         <Reveal>
-          <p className="eyebrow">{profile.titles.join(" · ")}</p>
-          <h1 className="mt-3 text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[38px] md:text-[40px] lg:text-[48px]">{profile.headline}</h1>
+          <h1 className="eyebrow">{profile.name} · {profile.titles.join(" · ")}</h1>
+          <p className="mt-3 text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[38px] md:text-[40px] lg:text-[48px]">{profile.headline}</p>
           <p className="mt-4 max-w-[620px] text-[16px] leading-relaxed sm:mt-5 sm:text-[17px] text-ink-700">{profile.intro}</p>
           <div className="mt-6 flex flex-wrap gap-3 sm:mt-7">
-            <ButtonLink href="/#work">
+            <ButtonLink href="/#contact">
+              <MessageSquare className="h-4 w-4" aria-hidden />
+              {site.hero.contactButton}
+            </ButtonLink>
+            <ButtonLink href="/#work" variant="secondary">
               {site.hero.workButton}
               <ArrowRight className="h-4 w-4" aria-hidden />
             </ButtonLink>

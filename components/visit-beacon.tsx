@@ -34,7 +34,7 @@ function send(body: Body) {
 }
 
 /** Records something the visitor did, such as sending the contact form. */
-export function trackVisitEvent(name: "contact" | "message" | "cv" | "email" | "profile", detail?: string) {
+export function trackVisitEvent(name: "contact" | "form" | "message" | "cv" | "email" | "profile", detail?: string) {
   send({ type: "event", name, detail })
 }
 

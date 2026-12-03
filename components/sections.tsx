@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, Briefcase, Landmark, Github, Handshake, Linkedin, Mail, MapPin, MessageSquare, Star } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Briefcase, CheckCircle2, Landmark, Github, Handshake, Linkedin, Mail, MapPin, MessageSquare, Star } from "lucide-react"
 import { experience, alongside } from "@/content/experience"
 import { skills, principles } from "@/content/skills"
 import { reviews } from "@/content/reviews"
@@ -218,11 +218,27 @@ export function Contact() {
     <Section id="contact" eyebrow={contact.eyebrow} title={contact.title} intro={contact.intro}>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
         <Reveal className="panel border-t-2 border-t-blue p-5 sm:p-6 md:p-8">
+          {contact.availability && (
+            <p className="mb-5 inline-flex items-center gap-2 border border-lime-400 bg-lime-50 px-3 py-1.5 text-[13px] font-semibold text-ink">
+              <span className="h-2 w-2 flex-none rounded-full bg-lime" aria-hidden />
+              {contact.availability}
+            </p>
+          )}
           <h3 className="flex items-center gap-2.5 text-[19px] font-bold text-ink md:text-[21px]">
             <MessageSquare className="h-5 w-5 text-blue" aria-hidden />
             {contact.messageTitle}
           </h3>
           <p className="mt-2 text-[15px] text-ink-700">{contact.messageIntro}</p>
+          {contact.reassurance.length > 0 && (
+            <ul className="mt-4 space-y-2">
+              {contact.reassurance.map((line) => (
+                <li key={line} className="flex items-start gap-2.5 text-[14.5px] leading-relaxed text-ink-700">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-lime" aria-hidden />
+                  {line}
+                </li>
+              ))}
+            </ul>
+          )}
           <p className="mt-6 text-[14px] font-bold text-ink">{contact.helpTitle}</p>
           {arrowList(contact.helpWith)}
           <div className="mt-6 border-t border-hair pt-6 md:mt-7 md:pt-7">
