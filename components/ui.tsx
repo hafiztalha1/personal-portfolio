@@ -26,7 +26,7 @@ export function Section({ id, eyebrow, title, intro, children, className }: {
 }
 
 const buttonStyles = {
-  primary: "border border-blue bg-blue text-white hover:bg-blue-700 hover:border-blue-700",
+  primary: "border border-blue-700 bg-blue-700 text-white hover:bg-blue-800 hover:border-blue-800",
   secondary: "border border-hair-strong bg-card text-ink hover:border-ink-400",
   lime: "border border-lime bg-lime-400 text-ink hover:bg-lime",
 }

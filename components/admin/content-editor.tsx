@@ -369,7 +369,7 @@ export function ContentEditor({ section, initial, version: initialVersion, workO
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-hair bg-card/95 backdrop-blur lg:left-[260px]">
         <div className="flex max-w-[1020px] flex-wrap items-center gap-3 px-5 py-3 md:px-10">
-          <button type="button" onClick={save} disabled={!dirty || busy || mode === "none"} className="inline-flex h-10 items-center gap-2 border border-blue bg-blue px-4 text-[14px] font-semibold text-white hover:bg-blue-700 disabled:opacity-50">
+          <button type="button" onClick={save} disabled={!dirty || busy || mode === "none"} className="inline-flex h-10 items-center gap-2 border border-blue-700 bg-blue-700 px-4 text-[14px] font-semibold text-white hover:bg-blue-800 disabled:opacity-50">
             <Save className="h-4 w-4" aria-hidden />
             {busy ? "Saving" : "Save changes"}
           </button>

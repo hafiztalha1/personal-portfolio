@@ -17,6 +17,7 @@
   --color-hair-strong: #cfd4da;
   --color-blue: #3493cb;
   --color-blue-700: #23759f;
+  --color-blue-800: #1b5c7d;
   --color-blue-50: #eef6fb;
   --color-lime: #95c842;
   --color-lime-400: #b5df5a;
@@ -41,7 +42,7 @@
 }
 
 @layer components {
-  .eyebrow { @apply text-[11.5px] font-bold uppercase tracking-[0.14em] text-blue; }
+  .eyebrow { @apply text-[11.5px] font-bold uppercase tracking-[0.14em] text-blue-700; }
   .panel { @apply border border-hair bg-card; }
   .panel-head { @apply flex items-center justify-between gap-3 border-b-2 border-lime-400 px-5 py-3.5; }
   .num { font-variant-numeric: tabular-nums; }

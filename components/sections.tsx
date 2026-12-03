@@ -67,7 +67,7 @@ export function Achievements() {
               <p className="num mt-5 text-[25px] md:mt-6 md:text-[28px] font-bold leading-none tracking-[-0.01em] text-ink">{achievement.value}</p>
               <p className="mt-3 text-[15px] sm:min-h-[2lh] font-semibold leading-snug text-ink">{achievement.title}</p>
               <p className="mb-5 mt-2 text-[13.5px] leading-relaxed text-ink-500">{achievement.text}</p>
-              <p className="mt-auto flex items-center justify-between border-t border-hair pt-3.5 text-[12px] font-bold uppercase tracking-[0.1em] text-blue">
+              <p className="mt-auto flex items-center justify-between border-t border-hair pt-3.5 text-[12px] font-bold uppercase tracking-[0.1em] text-blue-700">
                 {achievement.company}
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
               </p>
@@ -83,7 +83,7 @@ export function Achievements() {
         {reviews.map((review, index) => (
           <Reveal key={review.quote} delay={(index % 3) * 70} className="w-[85%] flex-none snap-start sm:w-[60%] md:w-auto">
             <figure className="panel flex h-full flex-col p-5">
-              <div className="flex gap-0.5" aria-label={`${review.rating} out of 5`}>
+              <div className="flex gap-0.5" role="img" aria-label={`${review.rating} out of 5`}>
                 {Array.from({ length: 5 }, (_, i) => (
                   <Star key={i} className={i < review.rating ? "h-4 w-4 fill-lime text-lime" : "h-4 w-4 text-hair-strong"} aria-hidden />
                 ))}
@@ -184,7 +184,7 @@ export function Skills() {
         {principles.map((principle, index) => (
           <Reveal key={principle.title} delay={index * 80}>
             <div className="h-full border-t-2 border-lime-400 bg-card p-5">
-              <p className="num text-[12px] font-bold text-blue">0{index + 1}</p>
+              <p className="num text-[12px] font-bold text-blue-700">0{index + 1}</p>
               <p className="mt-1.5 text-[16px] font-bold text-ink">{principle.title}</p>
               <p className="mt-2 text-[14px] leading-relaxed text-ink-700">{principle.text}</p>
             </div>

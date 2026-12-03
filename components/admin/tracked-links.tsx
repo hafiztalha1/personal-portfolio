@@ -66,7 +66,7 @@ export function TrackedLinks({ initial, siteUrl }: { initial: TrackedLink[]; sit
           Note <span className="font-normal text-ink-400">optional</span>
           <input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Applied Dec 3 for Lead Engineer" className={field} />
         </label>
-        <button type="submit" disabled={busy || label.trim().length < 2} className="inline-flex h-10 items-center justify-center gap-2 border border-blue bg-blue px-4 text-[14px] font-semibold text-white hover:bg-blue-700 disabled:opacity-60">
+        <button type="submit" disabled={busy || label.trim().length < 2} className="inline-flex h-10 items-center justify-center gap-2 border border-blue-700 bg-blue-700 px-4 text-[14px] font-semibold text-white hover:bg-blue-800 disabled:opacity-60">
           <Link2 className="h-4 w-4" aria-hidden />
           {busy ? "Creating" : "Create link"}
         </button>

@@ -94,7 +94,7 @@ export function ContactForm() {
           {state.message} {state.message?.includes("email me") && <a href={`mailto:${profile.email}`} className="font-semibold underline">{profile.email}</a>}
         </p>
       )}
-      <button type="submit" disabled={state.status === "sending"} className="inline-flex h-11 w-full items-center justify-center sm:w-auto gap-2 border border-blue bg-blue px-5 text-[14px] font-semibold text-white hover:bg-blue-700 disabled:opacity-70">
+      <button type="submit" disabled={state.status === "sending"} className="inline-flex h-11 w-full items-center justify-center sm:w-auto gap-2 border border-blue-700 bg-blue-700 px-5 text-[14px] font-semibold text-white hover:bg-blue-800 disabled:opacity-70">
         {state.status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
         {state.status === "sending" ? "Sending…" : "Send message"}
       </button>

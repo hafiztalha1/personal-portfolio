@@ -25,15 +25,14 @@ export function WorkGrid({ studies }: { studies: CaseStudy[] }) {
   return (
     <>
       {/* Phones scroll the filters sideways on one line. */}
-      <div className="-mx-5 mb-6 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label="Filter work">
+      <div className="-mx-5 mb-6 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filter work">
         {WORK_CATEGORIES.map((category) => {
           const count = category.key === "all" ? studies.length : studies.filter((s) => s.categories.includes(category.key as WorkCategory)).length
           return (
             <button
               key={category.key}
               type="button"
-              role="tab"
-              aria-selected={active === category.key}
+              aria-pressed={active === category.key}
               onClick={() => choose(category.key)}
               className={cn(
                 "inline-flex h-10 flex-none items-center gap-2 border px-3.5 sm:h-9 text-[13.5px] font-semibold transition-colors",
