@@ -3,17 +3,17 @@ import { ArrowRight, MessageSquare } from "lucide-react"
 import { profile } from "@/content/profile"
 import { site } from "@/content/site"
 import { ButtonLink } from "@/components/ui"
-import { Reveal } from "@/components/reveal"
 import { SocialLinks } from "@/components/social-links"
 
 /** The visual area (px²) every company logo is sized to. */
 const LOGO_AREA = 3600
 
+/** The first screen. Not faded in: it must paint at once, before any script runs. */
 export function Hero() {
   return (
     <section className="bg-card">
       <div className="mx-auto grid max-w-[1160px] items-center gap-8 px-5 py-10 sm:py-14 md:grid-cols-[minmax(0,1fr)_280px] md:gap-10 md:px-8 md:py-20 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16">
-        <Reveal>
+        <div>
           <h1 className="eyebrow">{profile.name} · {profile.titles.join(" · ")}</h1>
           <p className="mt-3 text-[30px] font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[38px] md:text-[40px] lg:text-[48px]">{profile.headline}</p>
           <p className="mt-4 max-w-[620px] text-[16px] leading-relaxed sm:mt-5 sm:text-[17px] text-ink-700">{profile.intro}</p>
@@ -39,8 +39,8 @@ export function Hero() {
               ))}
             </ul>
           </div>
-        </Reveal>
-        <Reveal delay={120} className="order-first mx-auto w-full max-w-[300px] md:order-none md:max-w-[340px]">
+        </div>
+        <div className="order-first mx-auto w-full max-w-[300px] md:order-none md:max-w-[340px]">
           <div className="border border-hair bg-card p-2">
             <Image src={profile.photo} alt={`${profile.name}, ${profile.titles[0]}`} width={900} height={900} priority className="block h-auto w-full" />
           </div>
@@ -57,7 +57,7 @@ export function Hero() {
               <Image src="/logos/autonomia.svg" alt="" width={40} height={40} unoptimized className="absolute inset-0 h-10 w-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             </span>
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   )
