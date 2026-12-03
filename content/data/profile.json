@@ -15,19 +15,20 @@
       "label": "Founder of Autonomia"
     }
   ],
-  "location": "Lahore, Pakistan · working remotely",
+  "location": "Lahore, Pakistan",
   "email": "hello@hafiztalha.net",
   "siteUrl": "https://www.hafiztalha.net",
   "links": {
     "linkedin": {
-      "label": "linkedin.com/in/hafiztalha",
+      "label": "Hafiz Talha",
       "href": "https://linkedin.com/in/hafiztalha"
     },
     "github": {
-      "label": "@talhasir",
-      "href": "https://github.com/talhasir"
+      "label": "Hafiz Talha",
+      "href": "https://github.com/hafiztalha1"
     },
-    "upwork": "https://www.upwork.com/freelancers/~015c4098cbbe91a0a2"
+    "upwork": "https://www.upwork.com/freelancers/~015c4098cbbe91a0a2",
+    "x": "https://x.com/__hafiztalha__"
   },
   "companies": [
     {
@@ -94,7 +95,7 @@
       },
       {
         "label": "Based in",
-        "value": "Lahore, Pakistan · working remotely"
+        "value": "Lahore, Pakistan"
       }
     ]
   },

@@ -6,14 +6,14 @@ import { skills, principles } from "@/content/skills"
 import { reviews } from "@/content/reviews"
 import { achievements } from "@/content/achievements"
 import { work } from "@/content/work"
-import { profile } from "@/content/profile"
+import { profile, profilePaths } from "@/content/profile"
 import { site } from "@/content/site"
 import { ButtonLink, Section, Tag } from "@/components/ui"
 import { Reveal } from "@/components/reveal"
 import { ContactForm } from "@/components/contact-form"
 import { Signature } from "@/components/signature"
 import { BrandMark } from "@/components/brand-mark"
-import { SocialLinks } from "@/components/social-links"
+import { SocialLinks, XLogo } from "@/components/social-links"
 
 /** A four-point sparkle, the same shape as the Bernard mark. */
 const SPARKLE = "M12 1.5C12.95 8.1 15.9 11.05 22.5 12C15.9 12.95 12.95 15.9 12 22.5C11.05 15.9 8.1 12.95 1.5 12C8.1 11.05 11.05 8.1 12 1.5Z"
@@ -54,7 +54,7 @@ export function Achievements() {
           <Reveal key={achievement.title} delay={(index % 3) * 60} className="bg-card">
             <Link href={`/work/${achievement.work}`} className="group relative flex h-full flex-col p-5 transition-colors md:p-6 hover:bg-page">
               <span className="pointer-events-none absolute right-5 top-5" aria-hidden>
-                <svg viewBox="0 0 24 24" className="sparkle h-4 w-4 fill-lime" style={{ animationDelay: `${index * 0.4}s` }}><path d={SPARKLE} /></svg>
+                <svg viewBox="0 0 24 24" className="sparkle h-4 w-4 fill-blue" style={{ animationDelay: `${index * 0.4}s` }}><path d={SPARKLE} /></svg>
                 <svg viewBox="0 0 24 24" className="sparkle absolute -right-1.5 -top-1.5 h-2 w-2 fill-blue" style={{ animationDelay: `${index * 0.4 + 1.6}s` }}><path d={SPARKLE} /></svg>
               </span>
               <div className="flex h-7 items-center gap-2">
@@ -86,13 +86,13 @@ export function Achievements() {
             <figure className="panel flex h-full flex-col p-5">
               <div className="flex gap-0.5" role="img" aria-label={`${review.rating} out of 5`}>
                 {Array.from({ length: 5 }, (_, i) => (
-                  <Star key={i} className={i < review.rating ? "h-4 w-4 fill-lime text-lime" : "h-4 w-4 text-hair-strong"} aria-hidden />
+                  <Star key={i} className={i < review.rating ? "h-4 w-4 fill-blue text-blue" : "h-4 w-4 text-hair-strong"} aria-hidden />
                 ))}
               </div>
               <blockquote className="mt-3 text-[15px] leading-relaxed md:text-[15.5px] text-ink">&ldquo;{review.quote}&rdquo;</blockquote>
               {review.endorsements.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-1.5">
-                  {review.endorsements.map((item) => <span key={item} className="border border-lime-400 bg-lime-50 px-2 py-0.5 text-[11.5px] font-semibold text-ink-700">{item}</span>)}
+                  {review.endorsements.map((item) => <span key={item} className="border border-hair-strong bg-blue-50 px-2 py-0.5 text-[11.5px] font-semibold text-ink-700">{item}</span>)}
                 </div>
               )}
               <figcaption className="mt-auto border-t border-hair pt-3 text-[12.5px] leading-snug text-ink-500">
@@ -105,7 +105,7 @@ export function Achievements() {
       </div>
       {profile.links.upwork && (
         <div className="mt-6">
-          <ButtonLink href={profile.links.upwork} variant="secondary">
+          <ButtonLink href={profilePaths.upwork} variant="secondary">
             {site.achievements.reviewsButton}
             <ArrowUpRight className="h-4 w-4" aria-hidden />
           </ButtonLink>
@@ -121,7 +121,7 @@ export function Experience() {
       <ol className="border-l-2 border-hair">
         {experience.map((role) => (
           <li key={role.company} className="relative pb-9 pl-5 last:pb-0 sm:pl-6 md:pb-10 md:pl-8">
-            <span className={`absolute -left-[7px] top-1.5 h-3 w-3 rounded-full border-2 border-card ${role.current ? "bg-lime" : "bg-blue"}`} aria-hidden />
+            <span className={`absolute -left-[7px] top-1.5 h-3 w-3 rounded-full border-2 border-card ${role.current ? "bg-blue" : "bg-ink-400"}`} aria-hidden />
             <Reveal>
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="text-[17px] font-bold leading-snug text-ink md:text-[19px]">
@@ -132,7 +132,7 @@ export function Experience() {
               <ul className="mt-3 space-y-1.5 text-[14.5px] leading-relaxed text-ink-700 md:text-[15px]">
                 {role.points.map((point) => (
                   <li key={point} className="flex gap-2.5">
-                    <span className="mt-[9px] h-1.5 w-1.5 flex-none bg-lime" aria-hidden />
+                    <span className="mt-[9px] h-1.5 w-1.5 flex-none bg-blue" aria-hidden />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -184,7 +184,7 @@ export function Skills() {
       <div className="mt-5 grid gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-4">
         {principles.map((principle, index) => (
           <Reveal key={principle.title} delay={index * 80}>
-            <div className="h-full border-t-2 border-lime-400 bg-card p-5">
+            <div className="h-full border-t-2 border-ink bg-card p-5">
               <p className="num text-[12px] font-bold text-blue-700">0{index + 1}</p>
               <p className="mt-1.5 text-[16px] font-bold text-ink">{principle.title}</p>
               <p className="mt-2 text-[14px] leading-relaxed text-ink-700">{principle.text}</p>
@@ -199,10 +199,11 @@ export function Skills() {
 export function Contact() {
   const { contact } = site
   const channels = [
-    { icon: Mail, label: profile.email, href: `mailto:${profile.email}` },
-    { icon: Linkedin, label: profile.links.linkedin.label, href: profile.links.linkedin.href },
-    { icon: Github, label: profile.links.github.label, href: profile.links.github.href },
-    ...(profile.links.upwork ? [{ icon: Briefcase, label: "Upwork profile and reviews", href: profile.links.upwork }] : []),
+    { icon: Mail, label: profile.email, title: `Email ${profile.name}`, href: `mailto:${profile.email}` },
+    { icon: Linkedin, label: profile.links.linkedin.label, title: `${profile.name} on LinkedIn`, href: profilePaths.linkedin },
+    { icon: Github, label: profile.links.github.label, title: `${profile.name} on GitHub`, href: profilePaths.github },
+    ...(profile.links.upwork ? [{ icon: Briefcase, label: profile.name, title: `${profile.name} on Upwork`, href: profilePaths.upwork }] : []),
+    ...(profile.links.x ? [{ icon: XLogo, label: profile.name, title: `${profile.name} on X`, href: profilePaths.x }] : []),
   ]
   const arrowList = (items: string[]) => (
     <ul className="mt-3 space-y-2.5">
@@ -220,8 +221,8 @@ export function Contact() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
         <Reveal className="panel border-t-2 border-t-blue p-5 sm:p-6 md:p-8">
           {contact.availability && (
-            <p className="mb-5 inline-flex items-center gap-2 border border-lime-400 bg-lime-50 px-3 py-1.5 text-[13px] font-semibold text-ink">
-              <span className="h-2 w-2 flex-none rounded-full bg-lime" aria-hidden />
+            <p className="mb-5 inline-flex items-center gap-2 border border-blue bg-blue-50 px-3 py-1.5 text-[13px] font-semibold text-ink">
+              <span className="h-2 w-2 flex-none rounded-full bg-blue" aria-hidden />
               {contact.availability}
             </p>
           )}
@@ -234,7 +235,7 @@ export function Contact() {
             <ul className="mt-4 space-y-2">
               {contact.reassurance.map((line) => (
                 <li key={line} className="flex items-start gap-2.5 text-[14.5px] leading-relaxed text-ink-700">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-lime" aria-hidden />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-blue" aria-hidden />
                   {line}
                 </li>
               ))}
@@ -247,12 +248,12 @@ export function Contact() {
           </div>
         </Reveal>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-1 lg:content-start">
-          <Reveal delay={80} className="panel border-t-2 border-t-lime-400 p-5 sm:p-6">
+          <Reveal delay={80} className="panel border-t-2 border-t-ink p-5 sm:p-6">
             <h3 className="text-[19px] font-bold text-ink">{contact.touchTitle}</h3>
             <ul className="mt-4 space-y-3.5">
               {channels.map((channel) => (
                 <li key={channel.href}>
-                  <a href={channel.href} target={channel.href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer" className="flex items-center gap-3 text-[15px] font-medium text-ink hover:text-blue-700">
+                  <a href={channel.href} title={channel.title} target={channel.href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer" className="flex items-center gap-3 text-[15px] font-medium text-ink hover:text-blue-700">
                     <channel.icon className="h-[18px] w-[18px] flex-none text-blue" aria-hidden />
                     <span className="truncate">{channel.label}</span>
                   </a>
@@ -264,7 +265,7 @@ export function Contact() {
               </li>
             </ul>
           </Reveal>
-          <Reveal delay={140} className="panel border-t-2 border-t-lime-400 p-5 sm:p-6">
+          <Reveal delay={140} className="panel border-t-2 border-t-ink p-5 sm:p-6">
             <h3 className="flex items-center gap-2.5 text-[19px] font-bold text-ink">
               <Handshake className="h-5 w-5 text-blue" aria-hidden />
               {contact.opportunitiesTitle}

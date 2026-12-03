@@ -19,12 +19,12 @@ export default function HomePage() {
           <VisionTabs />
         </Section>
         <Achievements />
-        <section id="work" className="bg-[#16191d] py-14 sm:py-16 md:py-20 lg:py-24">
+        <section id="work" className="border-y border-hair bg-card py-14 sm:py-16 md:py-20 lg:py-24">
           <div className="mx-auto max-w-[1160px] px-5 md:px-8">
             <div className="mb-8 max-w-[760px] md:mb-10">
-              <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-lime-400">{site.collaborations.eyebrow}</p>
-              <h2 className="mt-2 text-[26px] font-bold leading-tight tracking-[-0.01em] text-white sm:text-[30px] md:text-[34px]">{site.collaborations.title}</h2>
-              <p className="mt-3 text-[15.5px] leading-relaxed text-white/70 md:text-[16px]">{site.collaborations.intro}</p>
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-blue-700">{site.collaborations.eyebrow}</p>
+              <h2 className="mt-2 text-[26px] font-bold leading-tight tracking-[-0.01em] text-ink sm:text-[30px] md:text-[34px]">{site.collaborations.title}</h2>
+              <p className="mt-3 text-[15.5px] leading-relaxed text-ink-700 md:text-[16px]">{site.collaborations.intro}</p>
             </div>
             {/* The filters read the address, so the grid renders on the client. */}
             <Suspense fallback={null}>

@@ -44,7 +44,7 @@ export function ContactForm() {
   if (state.status === "sent") {
     return (
       <div className="panel flex items-start gap-3 p-6" role="status">
-        <CheckCircle2 className="h-6 w-6 flex-none text-lime" aria-hidden />
+        <CheckCircle2 className="h-6 w-6 flex-none text-blue" aria-hidden />
         <div>
           <p className="text-[17px] font-bold text-ink">Message sent</p>
           <p className="mt-1 text-[14.5px] text-ink-700">Thank you. I will reply to the email address you gave.</p>

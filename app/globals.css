@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* The SerpDashboard look: light surfaces, hairline borders, square corners,
-   logo blue as the primary colour and lime as the accent. */
+/* The Hafiz Talha mark's colours in white mode: white surfaces, ink for text
+   and strong accents, mark blue as the one colour. Hairline borders, square corners. */
 @theme inline {
   --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -19,9 +19,6 @@
   --color-blue-700: #23759f;
   --color-blue-800: #1b5c7d;
   --color-blue-50: #eef6fb;
-  --color-lime: #95c842;
-  --color-lime-400: #b5df5a;
-  --color-lime-50: #f4f9e8;
 
   /* Square corners everywhere; only true circles are round. */
   --radius-xs: 0;
@@ -37,14 +34,14 @@
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 76px; }
   body { @apply bg-page text-ink antialiased; font-feature-settings: "ss01"; }
-  ::selection { background: var(--color-lime-400); color: var(--color-ink); }
+  ::selection { background: var(--color-blue); color: #ffffff; }
   :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; }
 }
 
 @layer components {
   .eyebrow { @apply text-[11.5px] font-bold uppercase tracking-[0.14em] text-blue-700; }
   .panel { @apply border border-hair bg-card; }
-  .panel-head { @apply flex items-center justify-between gap-3 border-b-2 border-lime-400 px-5 py-3.5; }
+  .panel-head { @apply flex items-center justify-between gap-3 border-b-2 border-blue px-5 py-3.5; }
   .num { font-variant-numeric: tabular-nums; }
 }
 

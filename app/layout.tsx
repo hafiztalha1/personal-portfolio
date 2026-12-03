@@ -39,7 +39,7 @@ const personJsonLd = {
     contentUrl: `${profile.siteUrl}${profile.photo}`,
     caption: `${profile.name}, ${profile.titles[0]}`,
   },
-  sameAs: [profile.links.linkedin.href, profile.links.github.href, profile.links.upwork].filter(Boolean),
+  sameAs: [profile.links.linkedin.href, profile.links.github.href, profile.links.upwork, profile.links.x].filter(Boolean),
   worksFor: { "@type": "Organization", name: "Autonomia" },
   knowsAbout: ["Laravel", "PHP", "Node.js", "Python", "AI agents", "RAG", "CRM integrations", "WhatsApp Business API"],
 }

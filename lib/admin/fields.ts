@@ -57,6 +57,7 @@ export const SECTIONS: Section[] = [
             { kind: "group", key: "linkedin", label: "LinkedIn", fields: [text("label", "Shown as"), text("href", "Link")] },
             { kind: "group", key: "github", label: "GitHub", fields: [text("label", "Shown as"), text("href", "Link")] },
             text("upwork", "Upwork link", { optional: true }),
+            text("x", "X link", { optional: true }),
           ],
         },
         {
@@ -211,7 +212,7 @@ export const SECTIONS: Section[] = [
         {
           kind: "group", key: "contact", label: "Contact", fields: [
             text("eyebrow", "Eyebrow"), text("title", "Title"), long("intro", "Intro"),
-            text("availability", "Availability", { help: "Shown with a lime dot. Only promise what you can keep." }),
+            text("availability", "Availability", { help: "Shown with a blue dot. Only promise what you can keep." }),
             text("messageTitle", "Message box title"), long("messageIntro", "Message box intro"),
             strings("reassurance", "Reassurance lines", "Shown above the form, to take away hesitation."),
             text("privacyNote", "Note under the send button"),

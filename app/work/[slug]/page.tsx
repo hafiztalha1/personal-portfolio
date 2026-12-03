@@ -47,7 +47,7 @@ function List({ items }: { items: string[] }) {
     <ul className="space-y-2 text-[15px] leading-relaxed text-ink-700">
       {items.map((item) => (
         <li key={item} className="flex gap-2.5">
-          <Check className="mt-1 h-4 w-4 flex-none text-lime" aria-hidden />
+          <Check className="mt-1 h-4 w-4 flex-none text-blue" aria-hidden />
           <span>{item}</span>
         </li>
       ))}

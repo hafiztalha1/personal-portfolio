@@ -32,7 +32,7 @@ export function VisionTabs() {
               className={cn(
                 "flex items-center justify-center gap-2 px-3 py-3.5 text-[14px] font-semibold transition sm:gap-2.5 sm:px-4 sm:py-4 sm:text-[15px]",
                 selected && item.key === "tech" && "bg-blue-700 text-white",
-                selected && item.key === "leadership" && "bg-lime-400 text-ink",
+                selected && item.key === "leadership" && "bg-ink text-white",
                 !selected && "bg-card text-ink-700 hover:bg-page",
               )}
             >

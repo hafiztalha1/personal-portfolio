@@ -14,7 +14,7 @@ export interface SiteText {
     eyebrow: string
     title: string
     intro: string
-    /** A short line with a lime dot: what you are open to right now. */
+    /** A short line with a blue dot: what you are open to right now. */
     availability: string
     messageTitle: string
     messageIntro: string

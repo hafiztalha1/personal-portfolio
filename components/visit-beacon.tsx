@@ -18,7 +18,8 @@ import { usePathname } from "next/navigation"
 type Body = Record<string, unknown>
 
 const GATE_MS = 10_000
-const PROFILES: [RegExp, string][] = [[/linkedin\.com/i, "LinkedIn"], [/upwork\.com/i, "Upwork"], [/github\.com/i, "GitHub"], [/(x|twitter)\.com/i, "X"]]
+// The real profile addresses and the site's own short ones (/github and so on).
+const PROFILES: [RegExp, string][] = [[/linkedin\.com|^\/linkedin$/i, "LinkedIn"], [/upwork\.com|^\/upwork$/i, "Upwork"], [/github\.com|^\/github$/i, "GitHub"], [/\b(x|twitter)\.com|^\/x$/i, "X"]]
 
 let started = false
 const waiting: Body[] = []

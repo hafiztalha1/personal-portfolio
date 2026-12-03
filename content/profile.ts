@@ -16,6 +16,8 @@ export interface Profile {
     github: { label: string; href: string }
     /** The public Upwork profile, where the client reviews are verified. */
     upwork: string | null
+    /** The X (Twitter) profile. */
+    x?: string | null
   }
   /** The roles on the name card under the photo. */
   roles: { label: string }[]
@@ -31,3 +33,10 @@ export interface Profile {
 }
 
 export const profile = data as Profile
+
+/**
+ * The site's own short addresses for each profile (/github and so on).
+ * next.config.mjs redirects them to the real profile, so a changed username
+ * only needs a new link in the portal. Structured data keeps the real URLs.
+ */
+export const profilePaths = { linkedin: "/linkedin", github: "/github", upwork: "/upwork", x: "/x" } as const

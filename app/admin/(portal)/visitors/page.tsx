@@ -59,7 +59,7 @@ export default async function VisitorsPage() {
                       <p className="text-[12.5px] text-ink-500">{visitor.place}{visitor.org && visitor.org !== describeVisitor(visitor, label) ? `, ${visitor.org}` : ""}</p>
                     </td>
                     <td className="px-4 py-3">
-                      <span className={cn("inline-block min-w-[40px] border px-2 py-0.5 text-center font-bold", score >= STRONG_SCORE ? "border-lime bg-lime-400 text-ink" : "border-hair text-ink-700")}>{score}</span>
+                      <span className={cn("inline-block min-w-[40px] border px-2 py-0.5 text-center font-bold", score >= STRONG_SCORE ? "border-ink bg-ink text-white" : "border-hair text-ink-700")}>{score}</span>
                     </td>
                     <td className="px-4 py-3">
                       <p className="text-ink">{reasons.join(", ") || "Looked at one page"}</p>
