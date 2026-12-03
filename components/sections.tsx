@@ -59,7 +59,7 @@ export function Achievements() {
               </span>
               <div className="flex h-7 items-center gap-2">
                 {achievement.logo ? (
-                  <Image src={achievement.logo} alt={achievement.company} width={160} height={48} unoptimized={achievement.logo.endsWith(".svg")} className="h-6 w-auto max-w-[120px] object-contain object-left" />
+                  <Image src={achievement.logo} alt={achievement.company} width={160} height={48} unoptimized={achievement.logo.endsWith(".svg")} sizes="120px" className="h-6 w-auto max-w-[120px] object-contain object-left" />
                 ) : (
                   <Landmark className="h-6 w-6 text-blue" aria-hidden />
                 )}

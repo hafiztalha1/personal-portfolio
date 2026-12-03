@@ -34,7 +34,7 @@ export function Hero() {
               {profile.companies.map((company) => (
                 <li key={company.name} className="flex h-8 items-center sm:h-10">
                   {/* Same area for every logo: wide logos get shorter, compact ones taller. Grey at rest, brand colours on hover. */}
-                  <Image src={company.logo} alt={company.name} width={640} height={Math.round(640 / company.ratio)} style={{ "--logo-h": `${Math.round(Math.sqrt(LOGO_AREA / company.ratio))}px` } as React.CSSProperties} className="h-[calc(var(--logo-h)*0.72)] w-auto max-w-full object-contain object-left sm:h-[calc(var(--logo-h)*0.85)] lg:h-[var(--logo-h)] lg:max-w-none opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" />
+                  <Image src={company.logo} alt={company.name} width={640} height={Math.round(640 / company.ratio)} sizes="160px" style={{ "--logo-h": `${Math.round(Math.sqrt(LOGO_AREA / company.ratio))}px` } as React.CSSProperties} className="h-[calc(var(--logo-h)*0.72)] w-auto max-w-full object-contain object-left sm:h-[calc(var(--logo-h)*0.85)] lg:h-[var(--logo-h)] lg:max-w-none opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" />
                 </li>
               ))}
             </ul>
@@ -42,7 +42,7 @@ export function Hero() {
         </div>
         <div className="order-first mx-auto w-full max-w-[300px] md:order-none md:max-w-[340px]">
           <div className="border border-hair bg-card p-2">
-            <Image src={profile.photo} alt={`${profile.name}, ${profile.titles[0]}`} width={900} height={900} priority className="block h-auto w-full" />
+            <Image src={profile.photo} alt={`${profile.name}, ${profile.titles[0]}`} width={900} height={900} preload fetchPriority="high" sizes="(min-width: 768px) 340px, 300px" className="block h-auto w-full" />
           </div>
           <div className="group mt-3 flex items-center justify-between gap-4 border border-hair bg-card px-4 py-4 sm:px-5 sm:py-5">
             <div>
