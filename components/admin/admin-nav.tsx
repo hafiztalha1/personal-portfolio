@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { ArrowUpRight, Award, Briefcase, FileText, LayoutDashboard, LogOut, MessageSquareQuote, Type, UserRound, Wrench } from "lucide-react"
+import { ArrowUpRight, Award, Briefcase, FileText, LayoutDashboard, LogOut, MessageSquareQuote, Type, UserRound, UsersRound, Wrench } from "lucide-react"
 import { Signature } from "@/components/signature"
 import { cn } from "@/lib/utils"
 
@@ -42,6 +42,7 @@ export function AdminNav({ sections, username, mode }: { sections: { name: strin
         </div>
         <nav className="flex gap-0 overflow-x-auto pb-2 max-lg:[&>a]:whitespace-nowrap lg:block">
           {item("/admin", "Overview", LayoutDashboard)}
+          {item("/admin/visitors", "Visitors", UsersRound)}
           {sections.map((section) => item(`/admin/${section.name}`, section.title, icons[section.name] ?? FileText))}
         </nav>
         <div className="mt-auto hidden space-y-3 border-t border-hair p-4 lg:block">

@@ -5,6 +5,7 @@ import { CheckCircle2, Loader2, Send } from "lucide-react"
 import { contactSchema, TOPICS } from "@/lib/contact"
 import { profile } from "@/content/profile"
 import { cn } from "@/lib/utils"
+import { trackVisitEvent } from "@/components/visit-beacon"
 
 type State = { status: "idle" | "sending" | "sent" | "error"; message?: string }
 
@@ -31,6 +32,7 @@ export function ContactForm() {
         return
       }
       form.reset()
+      trackVisitEvent("message")
       setState({ status: "sent" })
     } catch {
       setState({ status: "error", message: "The message could not be sent. Please check your connection." })

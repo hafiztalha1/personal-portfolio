@@ -58,3 +58,22 @@ Set these in Vercel (Project, Settings, Environment Variables) and in `.env.loca
 - `CONTACT_FROM` (optional): a sender on a domain verified in Resend
 
 Without a key the form says it is not connected and shows the email address.
+
+## Visitor tracking
+
+`components/visit-beacon.tsx` reports visits to `app/api/visit/route.ts`; the portal shows them at `/admin/visitors`.
+
+- **Bots are dropped.** Nothing is sent until the visitor scrolls, moves the mouse or touches the screen and stays 10 seconds.
+  The server also drops known bot user-agents, automated browsers (`navigator.webdriver`), a UTC time zone (cloud servers)
+  a phone with a desktop-size screen and, with `IPAPI_KEY`, a data-center network. Dropped bots are only counted.
+- **Each visitor gets a score** (`lib/visits/visitors.ts`, `scoreVisitor`): case studies read, time spent, scrolling the home page,
+  reaching the contact section, opening the CV, clicking the email address or a profile, sending a message, coming back on
+  another day, and where they came from. At 40 points you get one "Strong visitor" email.
+- **Tracked links.** Create one per application or proposal on the Visitors page (`/?ref=acme-sarah`). Opening it emails you
+  with that name, at most once per 12 hours per visitor.
+- **Daily summary.** Vercel Cron calls `/api/visit/digest` at 04:00 UTC (`vercel.json`): every visitor of the last 24 hours,
+  strongest first, and the bot count. No visitors, no email.
+
+Set in Vercel: an Upstash Redis store (Storage tab, sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`), `CRON_SECRET`,
+and optionally `IPAPI_KEY` (free at ipapi.is) to name the network and drop visits from data centers such as AWS
+(sends each new visitor's IP address to ipapi.is).
