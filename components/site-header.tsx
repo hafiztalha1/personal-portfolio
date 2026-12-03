@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react"
 import { profile } from "@/content/profile"
 import { cn } from "@/lib/utils"
 import { Signature } from "@/components/signature"
+import { BrandMark } from "@/components/brand-mark"
 
 const NAV = [
   { href: "/#about", label: "About" },
@@ -29,6 +30,7 @@ export function SiteHeader() {
     <header className={cn("sticky top-0 z-40 border-b bg-card/95 backdrop-blur-sm transition-colors", scrolled ? "border-hair" : "border-transparent")}>
       <div className="mx-auto flex h-14 max-w-[1160px] sm:h-16 items-center justify-between px-5 md:px-8">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)} aria-label={`${profile.name}, home`}>
+          <BrandMark className="h-8 w-8 flex-none sm:h-9 sm:w-9" />
           <Signature className="h-[46px] w-auto sm:h-[54px]" />
           <span className="hidden border-l border-hair pl-3 text-[12.5px] text-ink-500 sm:inline">{profile.titles[0]}</span>
         </Link>

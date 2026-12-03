@@ -10,10 +10,12 @@ export const contentType = "image/png"
 /** The link preview: name, titles, the headline and the companies he has built for, in the site's colours. */
 export default function OpengraphImage() {
   const signature = `data:image/svg+xml;base64,${readFileSync(join(process.cwd(), "public/signature.svg")).toString("base64")}`
+  const mark = `data:image/svg+xml;base64,${readFileSync(join(process.cwd(), "public/brand/hafiz-talha-mark.svg")).toString("base64")}`
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#ffffff", padding: 72, borderBottom: "14px solid #95c842" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#ffffff", padding: 72, borderBottom: "14px solid #3493cb" }}>
+        <img src={mark} width={112} height={112} alt="" style={{ position: "absolute", top: 72, right: 72 }} />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 26, fontWeight: 700, letterSpacing: 3, color: "#3493cb", textTransform: "uppercase" }}>{profile.titles.join(" · ")}</div>
           <img src={signature} width={420} height={154} alt="" style={{ marginTop: 10 }} />

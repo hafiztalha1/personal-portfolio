@@ -12,6 +12,7 @@ import { ButtonLink, Section, Tag } from "@/components/ui"
 import { Reveal } from "@/components/reveal"
 import { ContactForm } from "@/components/contact-form"
 import { Signature } from "@/components/signature"
+import { BrandMark } from "@/components/brand-mark"
 import { SocialLinks } from "@/components/social-links"
 
 /** A four-point sparkle, the same shape as the Bernard mark. */
@@ -281,6 +282,7 @@ export function SiteFooter() {
     <footer className="border-t border-hair bg-card">
       <div className="mx-auto flex max-w-[1160px] flex-col items-center justify-between gap-4 px-5 py-6 text-center text-[13px] text-ink-500 sm:flex-row sm:text-left md:px-8">
         <div className="flex items-center gap-4">
+          <BrandMark className="h-7 w-7 flex-none" />
           <Signature className="h-9 w-auto" />
           <p>© {new Date().getFullYear()} {profile.fullName}</p>
         </div>

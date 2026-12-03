@@ -1,5 +1,6 @@
 import { Suspense } from "react"
 import { Signature } from "@/components/signature"
+import { BrandMark } from "@/components/brand-mark"
 import { LoginForm } from "@/components/admin/login-form"
 import { isAdminConfigured } from "@/lib/admin/auth"
 
@@ -8,7 +9,10 @@ export default function LoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center px-5 py-16">
       <div className="w-full max-w-[400px]">
-        <Signature className="mx-auto h-14 w-auto" />
+        <div className="flex items-center justify-center gap-3">
+          <BrandMark className="h-11 w-11" />
+          <Signature className="h-14 w-auto" />
+        </div>
         <div className="panel mt-6 border-t-2 border-t-blue p-7">
           <h1 className="text-[22px] font-bold text-ink">Portal sign in</h1>
           <p className="mt-1.5 text-[14px] text-ink-500">Manage the text, images and case studies on your site.</p>

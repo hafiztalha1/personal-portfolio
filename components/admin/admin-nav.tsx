@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { ArrowUpRight, Award, Briefcase, FileText, LayoutDashboard, LogOut, MessageSquareQuote, Type, UserRound, UsersRound, Wrench } from "lucide-react"
 import { Signature } from "@/components/signature"
+import { BrandMark } from "@/components/brand-mark"
 import { cn } from "@/lib/utils"
 
 const icons: Record<string, typeof UserRound> = {
@@ -37,7 +38,10 @@ export function AdminNav({ sections, username, mode }: { sections: { name: strin
     <aside className="border-b border-hair bg-card lg:sticky lg:top-0 lg:h-screen lg:border-b-0 lg:border-r">
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between gap-3 px-4 py-4">
-          <Signature className="h-10 w-auto" />
+          <span className="flex items-center gap-2.5">
+            <BrandMark className="h-8 w-8 flex-none" />
+            <Signature className="h-10 w-auto" />
+          </span>
           <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-ink-500">Portal</span>
         </div>
         <nav className="flex gap-0 overflow-x-auto pb-2 max-lg:[&>a]:whitespace-nowrap lg:block">
