@@ -940,5 +940,93 @@
       "label": "visitmylo.com",
       "href": "https://visitmylo.com"
     }
+  },
+  {
+    "slug": "ezypro",
+    "title": "EZYPRO Construction Modules",
+    "context": "EZYPRO (US cloud platforms)",
+    "role": "Software Engineer",
+    "period": "At EZYPRO",
+    "summary": "Construction modules for EZYPRO's cloud platforms: measurement, the quantity and cost calculations behind it, and the reporting module, in Laravel and Livewire.",
+    "categories": [
+      "saas",
+      "client"
+    ],
+    "image": {
+      "src": "/work/ezypro-hq.jpg",
+      "alt": "The EZYPRO home page, showing its cloud platforms",
+      "address": "ezypro.org"
+    },
+    "figures": [
+      {
+        "value": "3",
+        "label": "Module areas: measurement, calculations, reports"
+      },
+      {
+        "value": "Livewire",
+        "label": "Live forms, filters and reports"
+      },
+      {
+        "value": "Construction",
+        "label": "Industry"
+      }
+    ],
+    "stack": [
+      "PHP",
+      "Laravel",
+      "Livewire",
+      "Alpine.js",
+      "MySQL",
+      "Tailwind CSS"
+    ],
+    "problem": "Construction teams need to record measurements on site, turn them into quantities and costs, and report progress to the people paying for the work. Doing this in spreadsheets is slow and error-prone. EZYPRO needed it inside its cloud platform.",
+    "built": [
+      "Construction modules where teams enter measurements for each part of the work.",
+      "The calculations behind them: quantities, rates and cost totals, worked out the same way every time.",
+      "The reporting module: progress, quantity and cost reports with live filters and date ranges, built in Livewire.",
+      "Queries for the reports tuned to stay fast as project data grew.",
+      "Fixes and features in the production codebase, shipped with the EZYPRO team."
+    ],
+    "architecture": [
+      {
+        "title": "Input",
+        "items": [
+          "Measurements",
+          "Rates",
+          "Project data"
+        ]
+      },
+      {
+        "title": "Core (Laravel)",
+        "items": [
+          "Construction modules",
+          "Calculation logic",
+          "MySQL"
+        ]
+      },
+      {
+        "title": "Outputs",
+        "items": [
+          "Livewire reports",
+          "Quantities and costs",
+          "Progress tracking"
+        ]
+      }
+    ],
+    "reliability": [],
+    "owned": [
+      "Construction modules",
+      "Measurement and calculations",
+      "Reporting module",
+      "Production fixes and features"
+    ],
+    "cta": {
+      "title": "Need reports your team can trust?",
+      "text": "I build Laravel and Livewire modules that turn raw project data into clear, fast reports."
+    },
+    "link": {
+      "label": "ezypro.org",
+      "href": "https://ezypro.org"
+    }
   }
 ]
