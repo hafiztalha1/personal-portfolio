@@ -15,7 +15,7 @@ export interface SiteText {
     title: string
     intro: string
     /** A short line with a blue dot: what you are open to right now. */
-    availability: string
+    availability?: string
     messageTitle: string
     messageIntro: string
     /** Short lines that take away hesitation, shown above the form. */

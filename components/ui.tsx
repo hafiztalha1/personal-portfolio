@@ -3,21 +3,23 @@ import { ArrowUpRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Reveal } from "@/components/reveal"
 
-export function Section({ id, eyebrow, title, intro, children, className }: {
+export function Section({ id, eyebrow, title, intro, children, className, phoneDark = false }: {
   id?: string
   eyebrow: string
   title: string
   intro?: string
   children: React.ReactNode
   className?: string
+  /** Light text on a dark band, on phones and tablets. */
+  phoneDark?: boolean
 }) {
   return (
-    <section id={id} className={cn("border-t border-hair py-14 sm:py-16 md:py-20 lg:py-24", className)}>
+    <section id={id} className={cn("border-t border-hair py-10 sm:py-16 md:py-20 lg:py-24", className)}>
       <div className="mx-auto max-w-[1160px] px-5 md:px-8">
         <Reveal className="mb-8 max-w-[720px] md:mb-10">
-          <p className="eyebrow">{eyebrow}</p>
-          <h2 className="mt-2 text-[26px] font-bold leading-tight tracking-[-0.01em] text-ink sm:text-[30px] md:text-[34px]">{title}</h2>
-          {intro && <p className="mt-3 text-[15.5px] leading-relaxed text-ink-700 md:text-[16px]">{intro}</p>}
+          <p className={cn("eyebrow max-lg:text-[12px]", phoneDark && "max-lg:text-[#7cc0e6]")}>{eyebrow}</p>
+          <h2 className={cn("mt-2 text-[clamp(24px,7.2vw,28px)] font-bold leading-tight tracking-[-0.01em] text-ink sm:text-[30px] md:text-[32px] lg:text-[34px]", phoneDark && "max-md:text-[clamp(25px,7.7vw,30px)] max-lg:text-white md:max-lg:text-[36px]")}>{title}</h2>
+          {intro && <p className={cn("mt-3 text-[15.5px] leading-relaxed text-ink-700 md:text-[15px] lg:text-[16px]", phoneDark && "max-lg:text-[#c3c9d0]")}>{intro}</p>}
         </Reveal>
         {children}
       </div>

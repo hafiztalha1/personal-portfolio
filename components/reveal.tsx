@@ -9,6 +9,11 @@ export function Reveal({ children, className, delay = 0 }: { children: React.Rea
   useEffect(() => {
     const element = ref.current
     if (!element) return
+    // Already on screen or scrolled past (a resize, a jump link, a slow observer): show it at once, never leave it hidden.
+    if (element.getBoundingClientRect().top < window.innerHeight) {
+      element.classList.add("is-visible")
+      return
+    }
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {

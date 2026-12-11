@@ -15,7 +15,6 @@
       "label": "Founder of Autonomia"
     }
   ],
-  "location": "Lahore, Pakistan",
   "email": "hello@hafiztalha.net",
   "siteUrl": "https://www.hafiztalha.net",
   "links": {
@@ -64,9 +63,9 @@
   ],
   "about": {
     "title": "About Hafiz Talha",
-    "subtitle": "From software engineer to system owner",
+    "subtitle": "",
     "paragraphs": [
-      "Hafiz Talha is a Lead Software Engineer from Lahore, Pakistan, with 7 years of building software that runs in production. He started as a software engineer at Khired Networks, building React and Laravel apps for Smart Workforce, a UK security company. Since then he has moved from writing features to owning whole platforms: the architecture, the code, the release and keeping it running.",
+      "Hafiz Talha is a Lead Software Engineer with 7 years of building software that runs in production. He started as a software engineer at Khired Networks, building React and Laravel apps for Smart Workforce, a UK security company. Since then he has moved from writing features to owning whole platforms: the architecture, the code, the release and keeping it running.",
       "At Rozee.pk, Pakistan's largest job platform with 100,000+ users, he led the core systems behind recruitment: AI candidate screening, faster search, WhatsApp messaging and CRM integrations. He built the AI behind RozeeGPT.ai, a live AI recruiter, and Rozeena AI, a WhatsApp career assistant where three AI agents work together and hand off to each other.",
       "Today he works with US-based companies. He leads SerpDashboard, a platform that runs websites across its own fleet of hosting servers, with Bernard AI checking and repairing those websites under human approval. For VisitMYLO, a US local marketplace, he built the payment side on the NMI gateway, his work in fintech.",
       "His focus is agentic software: AI that does real work inside a company's own systems, with people in control of every change."
@@ -92,10 +91,6 @@
       {
         "label": "Industries",
         "value": "Recruitment, fintech, SaaS, web hosting"
-      },
-      {
-        "label": "Based in",
-        "value": "Lahore, Pakistan"
       }
     ]
   },

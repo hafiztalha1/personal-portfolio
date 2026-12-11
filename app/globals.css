@@ -21,6 +21,9 @@
   --color-blue-50: #eef6fb;
 
   /* Square corners everywhere; only true circles are round. */
+  /* Very small phones (under 380px) get the xs breakpoint: max-xs: tightens type and stacks buttons. */
+  --breakpoint-xs: 23.75rem;
+
   --radius-xs: 0;
   --radius-sm: 0;
   --radius: 0;
@@ -29,6 +32,10 @@
   --radius-xl: 0;
   --radius-2xl: 0;
   --radius-3xl: 0;
+
+  /* Show more / show less: extra items rise in, and fade up and out before hiding. */
+  --animate-unfold: unfold 320ms cubic-bezier(.22, 1, .36, 1) both;
+  --animate-fold: fold 220ms cubic-bezier(.4, 0, 1, 1) both;
 }
 
 @layer base {
@@ -52,6 +59,8 @@
    the page is never blank without it. */
 .js .reveal { opacity: 0; }
 .reveal.is-visible { animation: rise-in 700ms cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes unfold { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes fold { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-4px); } }
 /* Achievement sparkles: a slow, slightly tilted twinkle. No spin. */
 @keyframes twinkle { 0%, 100% { opacity: .35; transform: rotate(-10deg) scale(.82); } 50% { opacity: 1; transform: rotate(-10deg) scale(1); } }
 .sparkle { animation: twinkle 3.2s ease-in-out infinite; transform-origin: center; }
@@ -60,4 +69,6 @@
   .js .reveal { opacity: 1; }
   .reveal.is-visible { animation: none; }
   .sparkle { animation: none; opacity: .8; }
+  [class*="animate-unfold"], [class*="animate-fold"] { animation-duration: 1ms !important; }
+  * { transition-duration: 1ms !important; }
 }

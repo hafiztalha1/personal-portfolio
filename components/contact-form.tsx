@@ -10,10 +10,13 @@ import { trackVisitEvent } from "@/components/visit-beacon"
 
 type State = { status: "idle" | "sending" | "sent" | "error"; message?: string }
 
-const field = "w-full border border-hair-strong bg-card px-3.5 py-2.5 text-[16px] text-ink outline-none sm:text-[15px] transition-colors placeholder:text-ink-400 focus:border-blue"
+/** Phones and tablets get the dark contact band, so the fields turn dark there too. */
+const field = "w-full border border-hair-strong bg-card px-3.5 py-2.5 text-[16px] text-ink outline-none lg:text-[15px] transition-colors placeholder:text-ink-400 focus:border-blue max-lg:border-[#3a424c] max-lg:bg-[#1d2228] max-lg:text-white max-lg:placeholder:text-[#7d8792] max-lg:focus:border-[#7cc0e6]"
+const label = "mb-1.5 block text-[13px] font-semibold text-ink max-lg:text-[#c3c9d0]"
 
 export function ContactForm() {
   const [state, setState] = useState<State>({ status: "idle" })
+  const [topic, setTopic] = useState<string>(TOPICS[0])
   const started = useRef(false)
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -34,6 +37,7 @@ export function ContactForm() {
         return
       }
       form.reset()
+      setTopic(TOPICS[0])
       trackVisitEvent("message")
       setState({ status: "sent" })
     } catch {
@@ -43,12 +47,12 @@ export function ContactForm() {
 
   if (state.status === "sent") {
     return (
-      <div className="panel flex items-start gap-3 p-6" role="status">
-        <CheckCircle2 className="h-6 w-6 flex-none text-blue" aria-hidden />
+      <div className="panel flex items-start gap-3 p-6 max-lg:border-[#2f9e6a] max-lg:bg-transparent" role="status">
+        <CheckCircle2 className="h-6 w-6 flex-none text-blue max-lg:text-[#2f9e6a]" aria-hidden />
         <div>
-          <p className="text-[17px] font-bold text-ink">Message sent</p>
-          <p className="mt-1 text-[14.5px] text-ink-700">Thank you. I will reply to the email address you gave.</p>
-          <button type="button" className="mt-3 text-[14px] font-semibold text-blue-700 hover:underline" onClick={() => setState({ status: "idle" })}>
+          <p className="text-[17px] font-bold text-ink max-lg:text-white">Message sent</p>
+          <p className="mt-1 text-[14.5px] text-ink-700 max-lg:text-[#c3c9d0]">Thank you. I will reply to the email address you gave.</p>
+          <button type="button" className="mt-3 text-[14px] font-semibold text-blue-700 hover:underline max-lg:text-[#7cc0e6]" onClick={() => setState({ status: "idle" })}>
             Send another message
           </button>
         </div>
@@ -67,24 +71,41 @@ export function ContactForm() {
       noValidate
       className="space-y-4"
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:max-md:grid-cols-2 lg:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-[13px] font-semibold text-ink">Name</span>
-          <input name="name" required autoComplete="name" placeholder="Your name" className={field} />
+          <span className={label}>Name</span>
+          <input name="name" required autoComplete="name" placeholder="Your name" className={cn(field, "max-lg:h-[50px]")} />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-[13px] font-semibold text-ink">Email</span>
-          <input name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={field} />
+          <span className={label}>Email</span>
+          <input name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={cn(field, "max-lg:h-[50px]")} />
         </label>
       </div>
-      <label className="block">
-        <span className="mb-1.5 block text-[13px] font-semibold text-ink">What is it about?</span>
-        <select name="topic" defaultValue={TOPICS[0]} className={field}>
-          {TOPICS.map((topic) => <option key={topic}>{topic}</option>)}
+      {/* One topic value: phones and tablets pick it from chips, desktops from a list. */}
+      <input type="hidden" name="topic" value={topic} />
+      <fieldset className="lg:hidden">
+        <legend className={label}>What is it about?</legend>
+        {/* Real radio buttons, so arrow keys move between topics. One full-width row each. */}
+        <div className="grid gap-2">
+          {TOPICS.map((item) => (
+            <label key={item} className={cn("flex min-h-12 cursor-pointer items-center gap-3 border px-3.5 py-2.5 text-[15px] font-semibold leading-snug transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#7cc0e6]", topic === item ? "border-[#2a86bd] bg-[#2a86bd]/15 text-white" : "border-[#3a424c] text-[#c3c9d0] hover:border-[#5a646f]")}>
+              <input type="radio" name="topic-choice" value={item} checked={topic === item} onChange={() => setTopic(item)} className="sr-only" />
+              <span className={cn("flex h-[18px] w-[18px] flex-none items-center justify-center rounded-full border-2 transition-colors", topic === item ? "border-[#7cc0e6]" : "border-[#5a646f]")} aria-hidden>
+                <span className={cn("h-2 w-2 rounded-full bg-[#7cc0e6] transition-transform duration-200", topic === item ? "scale-100" : "scale-0")} />
+              </span>
+              {item}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <label className="block max-lg:hidden">
+        <span className={label}>What is it about?</span>
+        <select value={topic} onChange={(event) => setTopic(event.target.value)} className={field}>
+          {TOPICS.map((item) => <option key={item}>{item}</option>)}
         </select>
       </label>
       <label className="block">
-        <span className="mb-1.5 block text-[13px] font-semibold text-ink">What are you working on?</span>
+        <span className={label}>What are you working on?</span>
         <textarea name="message" required rows={5} placeholder="A few lines about the problem, the role or your question." className={cn(field, "resize-y")} />
       </label>
       {/* Hidden from people: a bot that fills it in is ignored. */}
@@ -94,11 +115,11 @@ export function ContactForm() {
           {state.message} {state.message?.includes("email me") && <a href={`mailto:${profile.email}`} className="font-semibold underline">{profile.email}</a>}
         </p>
       )}
-      <button type="submit" disabled={state.status === "sending"} className="inline-flex h-11 w-full items-center justify-center sm:w-auto gap-2 border border-blue-700 bg-blue-700 px-5 text-[14px] font-semibold text-white hover:bg-blue-800 disabled:opacity-70">
+      <button type="submit" disabled={state.status === "sending"} className="inline-flex h-11 w-full items-center justify-center gap-2 border border-blue-700 bg-blue-700 px-5 text-[14px] font-semibold text-white hover:bg-blue-800 disabled:opacity-70 max-lg:h-[52px] max-lg:border-[#2a86bd] max-lg:bg-[#2a86bd] max-lg:text-[16px] lg:w-auto">
         {state.status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Send className="h-4 w-4" aria-hidden />}
         {state.status === "sending" ? "Sending…" : "Send message"}
       </button>
-      <p className="text-[13px] text-ink-500">{site.contact.privacyNote}</p>
+      <p className="text-[13px] text-ink-500 max-lg:text-[#8d949d]">{site.contact.privacyNote}</p>
     </form>
   )
 }

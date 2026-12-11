@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react"
 import { WORK_CATEGORIES, type CaseStudy, type WorkCategory } from "@/content/work"
 import { WorkCover } from "@/components/work-cover"
 import { cn } from "@/lib/utils"
+import { CompactMore } from "@/components/compact"
 
 /** Every case study, with filters kept in the address (?work=ai). */
 export function WorkGrid({ studies }: { studies: CaseStudy[] }) {
@@ -24,8 +25,8 @@ export function WorkGrid({ studies }: { studies: CaseStudy[] }) {
 
   return (
     <>
-      {/* Phones scroll the filters sideways on one line. */}
-      <div className="-mx-5 mb-6 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Filter work">
+      {/* Phones and tablets scroll the filters sideways on one line, and the line sticks under the header. */}
+      <div className="-mx-5 mb-6 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] max-lg:sticky max-md:top-[60px] md:max-lg:top-[68px] max-lg:z-20 max-lg:bg-card/95 max-lg:py-2.5 max-lg:backdrop-blur-sm md:max-lg:-mx-8 md:max-lg:px-8 lg:mx-0 lg:flex-wrap lg:px-0" role="group" aria-label="Filter work">
         {WORK_CATEGORIES.map((category) => {
           const count = category.key === "all" ? studies.length : studies.filter((s) => s.categories.includes(category.key as WorkCategory)).length
           return (
@@ -45,7 +46,8 @@ export function WorkGrid({ studies }: { studies: CaseStudy[] }) {
           )
         })}
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-3">
+      {/* Phones and tablets show four first; a new filter starts again at four. */}
+      <CompactMore key={active} visible={4} tabletVisible={4} moreLabel={`Show all ${shown.length}`} className="grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
         {shown.map((study) => (
           <Link key={study.slug} href={`/work/${study.slug}`} className="group flex flex-col overflow-hidden border border-hair bg-page transition hover:border-blue">
             <div className="overflow-hidden [&_img]:border-b-0 [&_img]:transition-transform [&_img]:duration-500 group-hover:[&_img]:scale-[1.03]">
@@ -53,16 +55,17 @@ export function WorkGrid({ studies }: { studies: CaseStudy[] }) {
             </div>
             <div className="flex flex-1 flex-col border-t-2 border-blue p-4 sm:p-5">
               <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-blue-700">{study.context}</p>
-              <p className="mt-1.5 text-[18px] font-bold leading-tight text-ink md:text-[19px]">{study.title}</p>
-              <p className="mt-2 text-[14.5px] leading-relaxed text-ink-700">{study.summary}</p>
+              <p className="mt-1.5 text-[19px] font-bold leading-tight text-ink">{study.title}</p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-700 lg:text-[14.5px]">{study.summary}</p>
               <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[13.5px] sm:pt-5 font-semibold text-blue-700">
-                Read the case study
+                <span className="lg:hidden">Case study</span>
+                <span className="max-lg:hidden">Read the case study</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
               </span>
             </div>
           </Link>
         ))}
-      </div>
+      </CompactMore>
     </>
   )
 }

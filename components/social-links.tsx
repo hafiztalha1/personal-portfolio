@@ -19,8 +19,8 @@ const socials: { name: string; href: string; icon: ComponentType<{ className?: s
   ...(profile.links.x ? [{ name: "X", href: profilePaths.x, icon: XLogo }] : []),
 ]
 
-/** Square icon links to every public profile; used in the hero and the footer. */
-export function SocialLinks({ className }: { className?: string }) {
+/** Square icon links to every public profile; used in the hero, the contact section and the footer. */
+export function SocialLinks({ className, linkClassName }: { className?: string; linkClassName?: string }) {
   return (
     <ul className={cn("flex items-center gap-2", className)}>
       {socials.map((social) => (
@@ -31,7 +31,7 @@ export function SocialLinks({ className }: { className?: string }) {
             rel="noreferrer"
             aria-label={`${profile.name} on ${social.name}`}
             title={`${profile.name} on ${social.name}`}
-            className="flex h-10 w-10 items-center justify-center border border-hair bg-card text-ink-700 transition-colors hover:border-blue hover:bg-blue hover:text-white"
+            className={cn("flex h-10 w-10 items-center justify-center border border-hair bg-card text-ink-700 transition-colors hover:border-blue hover:bg-blue hover:text-white", linkClassName)}
           >
             <social.icon className="h-[18px] w-[18px]" aria-hidden />
           </a>
@@ -40,3 +40,4 @@ export function SocialLinks({ className }: { className?: string }) {
     </ul>
   )
 }
+

@@ -7,7 +7,6 @@ export interface Profile {
   titles: string[]
   headline: string
   intro: string
-  location: string
   email: string
   siteUrl: string
   photo: string
@@ -26,7 +25,8 @@ export interface Profile {
   vision: { key: string; tab: string; title: string; paragraphs: string[]; logo?: string }[]
   about: {
     title: string
-    subtitle: string
+    /** Optional line under the About heading. */
+    subtitle?: string
     paragraphs: string[]
     glance: { label: string; value: string; logo?: string }[]
   }
